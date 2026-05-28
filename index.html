@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riddhi IT Classes — Student Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue:    #a07850;
+      --dark:    #3d2b1f;
+      --card:    #fffdf9;
+      --bg:      #f7f1ea;
+      --border:  #e4d9ce;
+      --green:   #6b8f71;
+      --red:     #c4706a;
+      --orange:  #c9955a;
+      --text:    #3d2b1f;
+      --muted:   #9b8b7e;
+      --radius:  10px;
+      --shadow:  0 2px 14px rgba(139,111,78,.12);
+      --gold:    #c9a96e;
+      --nude1:   #f5ede0;
+      --nude2:   #ede0ce;
+      --nude3:   #e4d0bb;
+    }
+    body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+    /* ── Header ── */
+    header {
+      position: relative;
+      background: linear-gradient(120deg, #f5ede0 0%, #ede5d5 35%, #f0e8da 65%, #e8ddd0 100%);
+      color: var(--dark);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 88px;
+      overflow: hidden;
+      box-shadow: 0 3px 18px rgba(139,111,78,.18);
+    }
+    header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 50%, rgba(201,169,110,.15) 0%, transparent 55%),
+        radial-gradient(ellipse at 90% 50%, rgba(201,169,110,.1) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), #f0d88a, var(--gold), transparent);
+    }
+
+    /* logo + text block */
+    header .brand { display: flex; align-items: center; gap: 18px; position: relative; z-index: 1; }
+
+    .logo-ring {
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      border: 2px solid rgba(201,169,110,.7);
+      box-shadow: 0 0 0 4px rgba(201,169,110,.18), 0 2px 14px rgba(139,111,78,.2);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #f5ede0;
+    }
+    .logo-ring img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* fallback monogram if image fails */
+    .logo-ring .mono {
+      display: none;
+      width: 100%; height: 100%;
+      align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: #d4af37;
+      letter-spacing: 1px;
+    }
+    .logo-ring img.broken + .mono { display: flex; }
+
+    .brand-text { line-height: 1.15; }
+    .brand-text .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #7a5c38 0%, #c9a96e 45%, #8b6f4e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .brand-text .subtitle {
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #b09070;
+      display: block;
+      margin-top: 2px;
+    }
+
+    /* right side */
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; position: relative; z-index: 1; }
+    #clock {
+      font-size: .8rem;
+      color: #9b8b7e;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      letter-spacing: .5px;
+    }
+    .header-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(201,169,110,.15);
+      border: 1px solid rgba(201,169,110,.4);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #8b6f4e;
+    }
+    .header-badge span { width: 6px; height: 6px; background: #6b8f71; border-radius: 50%; display: inline-block; box-shadow: 0 0 6px rgba(107,143,113,.6); animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+
+    /* ── Hero Section ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(135deg, #ede5d5 0%, #f5ede0 40%, #ede0ce 70%, #f0e8da 100%);
+      padding: 40px 32px 36px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 15% 60%, rgba(201,169,110,.12) 0%, transparent 55%),
+                  radial-gradient(ellipse at 85% 30%, rgba(201,169,110,.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1400px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+      position: relative; z-index: 1;
+    }
+    .hero-text { flex: 1; }
+    .hero-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: #3d2b1f;
+      line-height: 1.2; margin-bottom: 10px;
+    }
+    .hero-text h2 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #c9a96e, #8b6f4e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-text p { color: #7a6555; font-size: .95rem; max-width: 420px; line-height: 1.6; }
+    .hero-text .hero-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .hero-tag {
+      background: rgba(201,169,110,.15); border: 1px solid rgba(201,169,110,.35);
+      color: #8b6f4e; padding: 4px 12px; border-radius: 20px;
+      font-size: .72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    /* Photo collage */
+    .hero-photos { display: flex; align-items: center; gap: 0; flex-shrink: 0; position: relative; height: 160px; width: 380px; }
+    .photo-card {
+      position: absolute;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,.7);
+      box-shadow: 0 6px 24px rgba(139,111,78,.22);
+      transition: transform .3s;
+    }
+    .photo-card img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.9); }
+    .photo-card:hover { transform: scale(1.05) translateY(-4px) !important; z-index: 10 !important; }
+    .photo-card:nth-child(1) { width: 100px; height: 130px; left: 0;   top: 15px; transform: rotate(-6deg); z-index: 1; border-color: rgba(201,169,110,.6); }
+    .photo-card:nth-child(2) { width: 115px; height: 145px; left: 70px; top: 5px;  transform: rotate(2deg);  z-index: 3; border-color: rgba(255,255,255,.85); }
+    .photo-card:nth-child(3) { width: 100px; height: 130px; left: 155px;top: 18px; transform: rotate(-3deg);z-index: 2; border-color: rgba(228,208,187,.8); }
+    .photo-card:nth-child(4) { width: 110px; height: 138px; left: 230px;top: 8px;  transform: rotate(5deg);  z-index: 4; border-color: rgba(201,169,110,.55); }
+    .photo-card:nth-child(5) { width: 95px;  height: 125px; left: 285px;top: 20px; transform: rotate(-4deg);z-index: 2; border-color: rgba(255,255,255,.7); }
+
+    /* floating label on photo */
+    .photo-card .photo-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(61,43,31,.7));
+      color: #f5ede0; font-size: .62rem; font-weight: 600;
+      padding: 14px 6px 5px; text-align: center;
+      letter-spacing: .5px;
+    }
+
+    /* ── Background floating bubbles (body) ── */
+    body { position: relative; }
+    .bg-bubbles {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      overflow: hidden;
+      opacity: .06;
+      filter: blur(2px) sepia(.3);
+      animation: floatBubble linear infinite;
+    }
+    .bubble img { width: 100%; height: 100%; object-fit: cover; }
+    @keyframes floatBubble {
+      0%   { transform: translateY(0) scale(1); }
+      50%  { transform: translateY(-30px) scale(1.04); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* ── Layout ── */
+    .container {
+      max-width: 1400px;
+      margin: 28px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 24px;
+      position: relative; z-index: 1;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-header h2 { font-size: 1rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+    .card-body { padding: 20px; }
+
+    /* ── Tabs ── */
+    .tabs { display: flex; gap: 4px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 8px 18px;
+      border: 1.5px solid var(--border);
+      background: none;
+      border-radius: 20px;
+      font-size: .875rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all .2s;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, #a07850, #c9a96e); border-color: #c9a96e; color: #fff; font-weight: 600; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ── Form ── */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1/-1; }
+    label { font-size: .8rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    input, select, textarea {
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: .9rem;
+      transition: border-color .2s;
+      outline: none;
+      font-family: inherit;
+      background: #f9fafc;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); background: #fff; }
+    textarea { resize: vertical; min-height: 70px; }
+    .form-actions { margin-top: 18px; display: flex; gap: 10px; }
+    .btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 7px;
+      font-size: .9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity .2s, transform .1s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: linear-gradient(135deg, #a07850, #c9a96e); color: #fff; box-shadow: 0 2px 10px rgba(160,120,80,.3); }
+    .btn-primary:hover { opacity: .9; }
+    .btn-secondary { background: var(--nude1); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--red); color: #fff; font-size: .8rem; padding: 6px 14px; }
+
+    /* ── Search bar ── */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .search-bar input { flex: 1; }
+    .search-bar select { width: 160px; }
+    #student-count { font-size: .85rem; color: var(--muted); white-space: nowrap; }
+
+    /* ── Student Showcase Carousel ── */
+    .showcase-wrap {
+      background: linear-gradient(135deg, #2a1a0e 0%, #3d2b1f 40%, #4a3020 70%, #2a1a0e 100%);
+      border-radius: 14px;
+      padding: 20px 20px 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(42,26,14,.35);
+    }
+    .showcase-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 10% 50%, rgba(201,169,110,.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 90% 50%, rgba(201,169,110,.07) 0%, transparent 50%),
+        repeating-linear-gradient(45deg, transparent, transparent 28px, rgba(201,169,110,.025) 28px, rgba(201,169,110,.025) 56px);
+      pointer-events: none;
+    }
+    .showcase-wrap::after {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #c9a96e, #f0d88a, #c9a96e, transparent);
+    }
+
+    /* top bar */
+    .showcase-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; position: relative; z-index: 2;
+    }
+    .showcase-label {
+      font-size: .68rem; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; color: rgba(201,169,110,.8);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .showcase-label span { width: 6px; height: 6px; border-radius: 50%; background: #6b8f71; box-shadow: 0 0 6px #6b8f71; animation: pulse 1.6s infinite; }
+    .showcase-counter {
+      font-size: .75rem; color: rgba(245,237,224,.5);
+      font-weight: 500; letter-spacing: .5px;
+    }
+    .showcase-counter strong { color: #c9a96e; }
+
+    /* card slot */
+    .sc-slot {
+      position: relative;
+      min-height: 130px;
+    }
+    .sc-card {
+      background: linear-gradient(135deg, #fffdf9 0%, #f9f2e8 100%);
+      border: 1px solid rgba(201,169,110,.25);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.2);
+      position: absolute; inset: 0;
+      animation: scFloat .5s cubic-bezier(.34,1.2,.64,1);
+    }
+    @keyframes scFloat {
+      from { opacity: 0; transform: translateY(22px) scale(.97); }
+      to   { opacity: 1; transform: none; }
+    }
+    .sc-card.exit {
+      animation: scExit .35s ease forwards;
+    }
+    @keyframes scExit {
+      to { opacity: 0; transform: translateY(-16px) scale(.97); }
+    }
+
+    /* avatar big */
+    .sc-avatar {
+      width: 68px; height: 68px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; font-weight: 700; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,.2);
+      border: 3px solid rgba(255,255,255,.6);
+    }
+
+    /* info */
+    .sc-info { flex: 1; min-width: 0; }
+    .sc-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--text); line-height: 1.2;
+      margin-bottom: 3px;
+    }
+    .sc-id {
+      font-size: .7rem; font-weight: 700; letter-spacing: 1px;
+      background: #f5ede0; color: #a07850;
+      border: 1px solid rgba(201,169,110,.3);
+      padding: 1px 8px; border-radius: 20px;
+      display: inline-block; margin-bottom: 8px;
+    }
+    .sc-fields {
+      display: flex; flex-wrap: wrap; gap: 6px 14px;
+    }
+    .sc-field {
+      display: flex; align-items: center; gap: 4px;
+      font-size: .75rem; color: #7a6555;
+    }
+    .sc-field svg { width: 12px; height: 12px; opacity: .6; flex-shrink: 0; }
+
+    /* right side */
+    .sc-right {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+      flex-shrink: 0;
+    }
+    .sc-actions { display: flex; gap: 6px; }
+
+    /* nav dots + arrows */
+    .showcase-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 12px; position: relative; z-index: 2;
+    }
+    .sc-arrows { display: flex; gap: 6px; }
+    .sc-arr {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: rgba(201,169,110,.15); border: 1px solid rgba(201,169,110,.3);
+      color: rgba(245,237,224,.8); font-size: .9rem;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .sc-arr:hover { background: rgba(201,169,110,.3); }
+    .sc-dots { display: flex; gap: 5px; align-items: center; }
+    .sc-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(201,169,110,.25); cursor: pointer;
+      transition: all .25s;
+    }
+    .sc-dot.active { background: #c9a96e; width: 18px; border-radius: 4px; }
+    .sc-auto-bar {
+      flex: 1; height: 2px; background: rgba(255,255,255,.08);
+      border-radius: 2px; margin: 0 12px; overflow: hidden;
+    }
+    .sc-auto-fill {
+      height: 100%; background: linear-gradient(90deg,#c9a96e,#f0d060);
+      border-radius: 2px; width: 0%;
+      transition: width linear;
+    }
+
+    /* empty state (reused) */
+    .avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .8rem; color: #fff;
+      flex-shrink: 0;
+    }
+    .name-cell { display: flex; align-items: center; gap: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 600;
+    }
+    .badge-active   { background: #eef4ef; color: #6b8f71; }
+    .badge-inactive { background: #f8eeee; color: #c4706a; }
+    .badge-pending  { background: #faf3ea; color: #c9955a; }
+    .badge-course   { background: #f5ede0; color: #a07850; }
+
+    .actions { display: flex; gap: 6px; }
+    .btn-icon {
+      width: 30px; height: 30px; border: none; border-radius: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: opacity .2s;
+    }
+    .btn-icon:hover { opacity: .75; }
+    .btn-edit  { background: #f5ede0; color: #a07850; }
+    .btn-del   { background: #f8eeee; color: #c4706a; }
+    .btn-view  { background: #eef4ef; color: #6b8f71; }
+
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+    .empty-state svg { opacity: .35; margin-bottom: 12px; }
+    .empty-state p { font-size: .9rem; }
+
+    /* ── Stats strip ── */
+    .stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; position: relative; z-index: 1; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); }
+    .stat-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .stat-value { font-size: 1.5rem; font-weight: 700; line-height: 1; }
+    .stat-label { font-size: .75rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── Feed corner ── */
+    .feed-card { height: fit-content; }
+    .feed-form { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .feed-form textarea { min-height: 58px; font-size: .85rem; }
+    .feed-meta { display: flex; gap: 8px; }
+    .feed-meta select, .feed-meta input[type="text"] { flex: 1; font-size: .8rem; padding: 7px 10px; }
+    .feed-form .btn { align-self: flex-end; font-size: .8rem; padding: 7px 16px; }
+
+    .feed-list { max-height: 620px; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+    .feed-item {
+      border-radius: 10px;
+      display: flex;
+      gap: 12px;
+      font-size: .85rem;
+      animation: feedIn .35s ease;
+      padding: 13px 14px;
+      position: relative;
+      overflow: hidden;
+      border-left: 4px solid transparent;
+      box-shadow: 0 2px 8px rgba(61,43,31,.07);
+      transition: transform .18s, box-shadow .18s;
+    }
+    .feed-item:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(61,43,31,.12); }
+
+    /* type-specific backgrounds */
+    .feed-item-info {
+      background: linear-gradient(135deg, #fdf8f2 0%, #f5ede0 100%);
+      border-left-color: #a07850;
+    }
+    .feed-item-success {
+      background: linear-gradient(135deg, #f4f8f5 0%, #e8f2ea 100%);
+      border-left-color: #6b8f71;
+    }
+    .feed-item-warning {
+      background: linear-gradient(135deg, #fdf6ec 0%, #f7ead8 100%);
+      border-left-color: #c9955a;
+    }
+    .feed-item-danger {
+      background: linear-gradient(135deg, #fdf4f4 0%, #f7e8e8 100%);
+      border-left-color: #c4706a;
+    }
+
+    /* decorative watermark icon per type */
+    .feed-item::before {
+      content: attr(data-icon);
+      position: absolute;
+      right: 10px; bottom: 2px;
+      font-size: 3rem;
+      opacity: .07;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    @keyframes feedIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+
+    .feed-icon-wrap {
+      width: 36px; height: 36px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 1rem;
+    }
+    .feed-icon-info    { background: rgba(160,120,80,.12);  }
+    .feed-icon-success { background: rgba(107,143,113,.12); }
+    .feed-icon-warning { background: rgba(201,149,90,.12);  }
+    .feed-icon-danger  { background: rgba(196,112,106,.12); }
+
+    .feed-content { flex: 1; min-width: 0; }
+    .feed-tag {
+      display: inline-block; font-size: .62rem; font-weight: 800;
+      padding: 2px 8px; border-radius: 20px; margin-bottom: 4px;
+      text-transform: uppercase; letter-spacing: .6px;
+    }
+    .feed-tag-info    { background: rgba(160,120,80,.12);  color: #a07850; }
+    .feed-tag-success { background: rgba(107,143,113,.15); color: #6b8f71; }
+    .feed-tag-warning { background: rgba(201,149,90,.15);  color: #c9955a; }
+    .feed-tag-danger  { background: rgba(196,112,106,.15); color: #c4706a; }
+
+    .feed-title { font-weight: 700; color: var(--text); line-height: 1.3; font-size: .88rem; }
+    .feed-body  { color: var(--muted); margin-top: 3px; line-height: 1.5; font-size: .82rem; }
+    .feed-time  { font-size: .7rem; color: var(--muted); margin-top: 5px; display: flex; align-items: center; gap: 4px; opacity: .75; }
+    .feed-del {
+      background: none; border: none; cursor: pointer;
+      font-size: 1.1rem; line-height: 1; padding: 3px 5px;
+      border-radius: 5px; color: transparent; flex-shrink: 0;
+      transition: all .15s;
+    }
+    .feed-item:hover .feed-del { color: var(--muted); }
+    .feed-del:hover { color: #c4706a !important; background: rgba(196,112,106,.1); }
+    .feed-del:hover { color: var(--red); background: #fdecea; }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.45); z-index: 999;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff; border-radius: 12px; width: 90%; max-width: 520px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.2); overflow: hidden;
+      animation: modalIn .25s ease;
+    }
+    @keyframes modalIn { from { opacity:0; transform: scale(.94); } to { opacity:1; transform: none; } }
+    .modal-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #f7f9fc; }
+    .modal-header h3 { font-size: 1rem; font-weight: 700; }
+    .modal-close { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--muted); line-height: 1; }
+    .modal-body { padding: 20px; }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .detail-item label { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .4px; display: block; margin-bottom: 3px; }
+    .detail-item span { font-size: .9rem; color: var(--text); }
+    .detail-item.full { grid-column: 1/-1; }
+    .profile-banner { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .profile-banner .avatar { width: 56px; height: 56px; font-size: 1.2rem; }
+    .profile-banner h4 { font-size: 1.1rem; font-weight: 700; }
+    .profile-banner p  { font-size: .85rem; color: var(--muted); }
+
+    /* ── Flash Offer ── */
+    .flash-offer {
+      margin: 0;
+      background: linear-gradient(135deg, #3d2b1f 0%, #5c3d28 50%, #3d2b1f 100%);
+      border-bottom: 1px solid rgba(201,169,110,.3);
+      padding: 18px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .flash-offer::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent, transparent 18px,
+        rgba(201,169,110,.03) 18px, rgba(201,169,110,.03) 36px
+      );
+      pointer-events: none;
+    }
+    .flash-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .flash-badge {
+      background: linear-gradient(90deg, #c9a96e, #e8c97a);
+      color: #3d2b1f;
+      font-size: .68rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 20px;
+      letter-spacing: 1px; text-transform: uppercase;
+      animation: flashPulse 1.5s ease-in-out infinite;
+    }
+    @keyframes flashPulse {
+      0%,100% { box-shadow: 0 0 0 0 rgba(201,169,110,.5); }
+      50%      { box-shadow: 0 0 0 6px rgba(201,169,110,0); }
+    }
+    .flash-timer {
+      font-size: .72rem; font-weight: 700;
+      color: #f0d8a0;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(201,169,110,.3);
+      padding: 3px 10px; border-radius: 20px;
+      letter-spacing: .5px;
+    }
+    .flash-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: #f5ede0;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    /* Pricing boxes */
+    .flash-pricing {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .flash-price-box {
+      flex: 1; border-radius: 10px;
+      padding: 10px 10px 8px; text-align: center;
+      position: relative;
+    }
+    .flash-price-box.highlight {
+      background: linear-gradient(135deg, #c9a96e22, #e8c97a33);
+      border: 1.5px solid rgba(201,169,110,.6);
+      box-shadow: 0 0 16px rgba(201,169,110,.15);
+    }
+    .flash-price-box.regular {
+      background: rgba(255,255,255,.05);
+      border: 1.5px solid rgba(255,255,255,.1);
+    }
+    .flash-seats {
+      font-size: .68rem; font-weight: 700; letter-spacing: .8px;
+      text-transform: uppercase;
+      color: rgba(245,237,224,.7);
+      margin-bottom: 4px;
+    }
+    .flash-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: #f0d8a0;
+      line-height: 1;
+    }
+    .flash-price-box.regular .flash-amount { color: rgba(245,237,224,.5); font-size: 1.3rem; }
+    .flash-amount span { font-size: .7rem; font-weight: 400; color: rgba(240,216,160,.7); }
+    .flash-note {
+      font-size: .65rem; color: rgba(245,237,224,.5);
+      margin-top: 3px;
+    }
+    .flash-price-box.highlight .flash-note { color: rgba(240,216,160,.8); }
+    .flash-vs {
+      font-size: .7rem; font-weight: 800;
+      color: rgba(201,169,110,.6);
+      letter-spacing: 1px; flex-shrink: 0;
+    }
+
+    /* Course info */
+    .flash-course { margin-bottom: 12px; }
+    .flash-course-label {
+      font-size: .75rem; font-weight: 600;
+      color: rgba(245,237,224,.75);
+      margin-bottom: 6px;
+    }
+    .flash-tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .flash-tags span {
+      background: rgba(201,169,110,.15);
+      border: 1px solid rgba(201,169,110,.3);
+      color: #f0d8a0;
+      font-size: .72rem; font-weight: 600;
+      padding: 4px 11px; border-radius: 20px;
+      letter-spacing: .3px;
+    }
+
+    /* CTA */
+    .flash-cta { margin-bottom: 12px; }
+    .flash-urgency {
+      font-size: .75rem; color: #f0c060;
+      text-align: center; margin-bottom: 8px;
+      letter-spacing: .2px;
+    }
+    .flash-urgency strong { color: #f5e27a; }
+    .flash-enroll-btn {
+      width: 100%;
+      background: linear-gradient(90deg, #c9a96e, #e8c97a, #c9a96e);
+      background-size: 200%;
+      color: #3d2b1f;
+      border: none; border-radius: 8px;
+      padding: 11px 0;
+      font-size: .9rem; font-weight: 800;
+      cursor: pointer; letter-spacing: .5px;
+      animation: shimmerBtn 2.5s linear infinite;
+      box-shadow: 0 3px 14px rgba(201,169,110,.4);
+      transition: transform .15s;
+    }
+    .flash-enroll-btn:hover { transform: translateY(-1px); box-shadow: 0 5px 20px rgba(201,169,110,.5); }
+    @keyframes shimmerBtn {
+      0%   { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+
+    /* Seats progress bar */
+    .flash-seats-bar {}
+    .flash-seats-label {
+      display: flex; justify-content: space-between;
+      font-size: .68rem; color: rgba(245,237,224,.55);
+      margin-bottom: 5px;
+    }
+    #seats-filled-count { color: #c9a96e; font-weight: 600; }
+    .flash-bar-track {
+      height: 6px; border-radius: 10px;
+      background: rgba(255,255,255,.1);
+      overflow: hidden;
+    }
+    .flash-bar-fill {
+      height: 100%; border-radius: 10px;
+      background: linear-gradient(90deg, #c9a96e, #f0d060);
+      transition: width .5s ease;
+    }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed; bottom: 24px; right: 24px;
+      background: #2c3e50; color: #fff;
+      padding: 12px 20px; border-radius: 8px;
+      font-size: .9rem; font-weight: 500;
+      opacity: 0; transform: translateY(8px);
+      transition: all .3s; pointer-events: none; z-index: 9999;
+      display: flex; align-items: center; gap: 8px;
+    }
+    #toast.show { opacity: 1; transform: none; }
+    #toast.success { background: var(--green); }
+    #toast.error   { background: var(--red); }
+
+    /* ── Floating Enroll Button ── */
+    .fab {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      z-index: 900;
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #a07850, #c9a96e, #e8c97a);
+      background-size: 200%;
+      color: #3d2b1f;
+      border: none; border-radius: 50px;
+      padding: 14px 24px;
+      font-size: .92rem; font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 24px rgba(160,120,80,.45), 0 2px 8px rgba(0,0,0,.15);
+      letter-spacing: .3px;
+      animation: fabShimmer 3s linear infinite, fabBounce 2.5s ease-in-out infinite;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .fab:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 32px rgba(160,120,80,.55), 0 3px 12px rgba(0,0,0,.2);
+    }
+    .fab svg { width: 18px; height: 18px; flex-shrink: 0; }
+    @keyframes fabShimmer {
+      0%   { background-position: 0%; }
+      100% { background-position: 200%; }
+    }
+    @keyframes fabBounce {
+      0%,100% { box-shadow: 0 6px 24px rgba(160,120,80,.45), 0 2px 8px rgba(0,0,0,.15); }
+      50%      { box-shadow: 0 8px 32px rgba(160,120,80,.6), 0 2px 8px rgba(0,0,0,.15); }
+    }
+    .fab-ping {
+      position: absolute; top: -4px; right: -4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #c4706a;
+      border: 2px solid #fff;
+      animation: pingDot 1.6s ease-in-out infinite;
+    }
+    @keyframes pingDot { 0%,100%{transform:scale(1);opacity:1;} 50%{transform:scale(1.3);opacity:.7;} }
+
+    /* ── Floating Enrollment Modal ── */
+    .fenroll-overlay {
+      display: none; position: fixed; inset: 0; z-index: 1000;
+      background: rgba(61,43,31,.45);
+      backdrop-filter: blur(4px);
+      align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .fenroll-overlay.open { display: flex; }
+
+    .fenroll-modal {
+      background: var(--card);
+      border-radius: 18px;
+      width: 100%; max-width: 680px;
+      max-height: 90vh;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 24px 60px rgba(61,43,31,.28), 0 4px 16px rgba(0,0,0,.12);
+      animation: floatIn .35s cubic-bezier(.34,1.4,.64,1);
+    }
+    @keyframes floatIn {
+      from { opacity:0; transform: translateY(40px) scale(.95); }
+      to   { opacity:1; transform: none; }
+    }
+
+    /* Modal banner header */
+    .fenroll-header {
+      background: linear-gradient(135deg, #3d2b1f 0%, #5c3d28 50%, #3d2b1f 100%);
+      padding: 22px 24px 18px;
+      display: flex; align-items: center; gap: 16px;
+      position: relative; overflow: hidden; flex-shrink: 0;
+    }
+    .fenroll-header::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(201,169,110,.04) 20px,rgba(201,169,110,.04) 40px);
+    }
+    .fenroll-header::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, #c9a96e, #f0d88a, #c9a96e, transparent);
+    }
+    .fenroll-logo {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 2px solid rgba(201,169,110,.6);
+      box-shadow: 0 0 0 3px rgba(201,169,110,.15);
+      overflow: hidden; flex-shrink: 0; background: #2a1a0a;
+      position: relative; z-index: 1;
+    }
+    .fenroll-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .fenroll-header-text { flex: 1; position: relative; z-index: 1; }
+    .fenroll-header-text h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; font-weight: 700;
+      background: linear-gradient(90deg, #f0d8a0, #c9a96e);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .fenroll-header-text p { font-size: .75rem; color: rgba(245,237,224,.6); margin-top: 2px; letter-spacing: .5px; }
+    .fenroll-close {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+      color: rgba(245,237,224,.8); font-size: 1.3rem; line-height: 1;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      position: relative; z-index: 1; transition: background .2s;
+      flex-shrink: 0;
+    }
+    .fenroll-close:hover { background: rgba(196,112,106,.3); color: #fff; }
+
+    /* Progress steps */
+    .fenroll-steps {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0; padding: 14px 24px 0;
+      flex-shrink: 0;
+    }
+    .fstep {
+      display: flex; align-items: center; gap: 6px;
+      font-size: .72rem; font-weight: 600; color: var(--muted);
+      letter-spacing: .3px;
+    }
+    .fstep.active { color: #a07850; }
+    .fstep.done   { color: #6b8f71; }
+    .fstep-num {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 2px solid currentColor;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .7rem; font-weight: 800; flex-shrink: 0;
+      background: transparent; transition: all .2s;
+    }
+    .fstep.active .fstep-num { background: #a07850; border-color: #a07850; color: #fff; }
+    .fstep.done .fstep-num   { background: #6b8f71; border-color: #6b8f71; color: #fff; }
+    .fstep-line { width: 40px; height: 2px; background: var(--border); margin: 0 6px; border-radius: 2px; }
+    .fstep-line.done { background: #6b8f71; }
+
+    /* Body */
+    .fenroll-body { flex: 1; overflow-y: auto; padding: 18px 24px 10px; }
+    .fenroll-section { display: none; }
+    .fenroll-section.active { display: block; animation: sectionIn .25s ease; }
+    @keyframes sectionIn { from{opacity:0;transform:translateX(16px);} to{opacity:1;transform:none;} }
+    .fsection-title {
+      font-size: .78rem; font-weight: 800; color: #a07850;
+      text-transform: uppercase; letter-spacing: 1.5px;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 6px;
+    }
+    .fsection-title::after { content:''; flex:1; height:1px; background: var(--border); }
+    .fform-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fform-group { display: flex; flex-direction: column; gap: 4px; }
+    .fform-group.full { grid-column: 1/-1; }
+    .fform-group label { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .fform-group input,
+    .fform-group select,
+    .fform-group textarea {
+      padding: 9px 12px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: .88rem;
+      background: #fdf9f5; font-family: inherit;
+      transition: border-color .2s, box-shadow .2s; outline: none;
+    }
+    .fform-group input:focus,
+    .fform-group select:focus,
+    .fform-group textarea:focus {
+      border-color: #c9a96e;
+      box-shadow: 0 0 0 3px rgba(201,169,110,.12);
+      background: #fff;
+    }
+    .fform-group textarea { resize: vertical; min-height: 65px; }
+
+    /* Footer */
+    .fenroll-footer {
+      padding: 14px 24px 18px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-shrink: 0; background: #fdf9f5;
+    }
+    .fenroll-footer .step-info { font-size: .78rem; color: var(--muted); }
+    .fenroll-nav { display: flex; gap: 8px; }
+    .fbtn-back {
+      padding: 9px 20px; border-radius: 8px;
+      background: var(--nude1); border: 1px solid var(--border);
+      color: var(--text); font-size: .85rem; font-weight: 600; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .fbtn-back:hover { opacity: .8; }
+    .fbtn-next {
+      padding: 9px 22px; border-radius: 8px;
+      background: linear-gradient(135deg, #a07850, #c9a96e);
+      border: none; color: #fff; font-size: .85rem; font-weight: 700;
+      cursor: pointer; box-shadow: 0 2px 10px rgba(160,120,80,.3);
+      transition: transform .15s, box-shadow .15s;
+    }
+    .fbtn-next:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(160,120,80,.4); }
+
+    /* Success screen */
+    .fenroll-success {
+      text-align: center; padding: 30px 20px;
+    }
+    .fenroll-success .success-icon { font-size: 3.5rem; margin-bottom: 12px; animation: popIn .4s cubic-bezier(.34,1.4,.64,1); }
+    @keyframes popIn { from{transform:scale(0);} to{transform:scale(1);} }
+    .fenroll-success h3 { font-family:'Playfair Display',serif; font-size:1.4rem; color: var(--text); margin-bottom: 8px; }
+    .fenroll-success p  { color: var(--muted); font-size: .9rem; }
+    .fenroll-success .sid { display:inline-block; margin-top:12px; background:#f5ede0; border:1px solid #c9a96e; color:#a07850; padding:6px 18px; border-radius:20px; font-weight:700; font-size:.9rem; letter-spacing:1px; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 500px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <div class="logo-ring">
+      <img src="data:image/jpeg;base64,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" alt="Riddhi Logo" onerror="this.classList.add('broken')">
+      <div class="mono">R</div>
+    </div>
+    <div class="brand-text">
+      <span class="title">Riddhi IT Classes</span>
+      <span class="subtitle">Student Portal &nbsp;·&nbsp; Excellence in Technology Education</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="header-badge"><span></span> System Online</div>
+    <div id="clock"></div>
+  </div>
+</header>
+
+<!-- FLOATING BACKGROUND BUBBLES -->
+<div class="bg-bubbles" aria-hidden="true">
+  <div class="bubble" style="width:220px;height:220px;top:12%;left:4%;animation-duration:14s;"><img src="https://picsum.photos/seed/stud1/220/220" alt=""></div>
+  <div class="bubble" style="width:160px;height:160px;top:55%;left:1%;animation-duration:18s;animation-delay:-4s;"><img src="https://picsum.photos/seed/stud2/160/160" alt=""></div>
+  <div class="bubble" style="width:200px;height:200px;top:25%;right:3%;animation-duration:16s;animation-delay:-7s;"><img src="https://picsum.photos/seed/stud3/200/200" alt=""></div>
+  <div class="bubble" style="width:140px;height:140px;top:70%;right:6%;animation-duration:20s;animation-delay:-2s;"><img src="https://picsum.photos/seed/stud4/140/140" alt=""></div>
+  <div class="bubble" style="width:180px;height:180px;top:78%;left:40%;animation-duration:22s;animation-delay:-9s;"><img src="https://picsum.photos/seed/stud5/180/180" alt=""></div>
+  <div class="bubble" style="width:120px;height:120px;top:40%;left:48%;animation-duration:12s;animation-delay:-3s;"><img src="https://picsum.photos/seed/stud6/120/120" alt=""></div>
+</div>
+
+<!-- HERO SECTION -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h2>Shaping Tomorrow's<br><em>Tech Leaders</em></h2>
+      <p>Empowering students with real-world IT skills — from web development and programming to networking and cybersecurity.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Web Dev</span>
+        <span class="hero-tag">Python</span>
+        <span class="hero-tag">Networking</span>
+        <span class="hero-tag">Cybersecurity</span>
+        <span class="hero-tag">Databases</span>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <div class="photo-card"><img src="https://picsum.photos/seed/it1/200/260" alt="Student"><div class="photo-label">IT Student</div></div>
+      <div class="photo-card"><img src="https://picsum.photos/seed/it2/230/290" alt="Student"><div class="photo-label">Coding Class</div></div>
+      <div class="photo-card"><img src="https://picsum.photos/seed/it3/200/260" alt="Student"><div class="photo-label">Lab Session</div></div>
+      <div class="photo-card"><img src="https://picsum.photos/seed/it4/220/276" alt="Student"><div class="photo-label">Workshop</div></div>
+      <div class="photo-card"><img src="https://picsum.photos/seed/it5/190/250" alt="Student"><div class="photo-label">Project Work</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS STRIP -->
+<div style="max-width:1400px;margin:20px auto 0;padding:0 20px;position:relative;z-index:1;">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-icon" style="background:#f5ede0;">
+        <svg width="20" height="20" fill="none" stroke="#a07850" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </div>
+      <div><div class="stat-value" id="s-total">0</div><div class="stat-label">Total Students</div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon" style="background:#eef4ef;">
+        <svg width="20" height="20" fill="none" stroke="#6b8f71" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div><div class="stat-value" id="s-active">0</div><div class="stat-label">Active</div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon" style="background:#faf3ea;">
+        <svg width="20" height="20" fill="none" stroke="#c9955a" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      </div>
+      <div><div class="stat-value" id="s-pending">0</div><div class="stat-label">Pending</div></div>
+    </div>
+    <div class="stat">
+      <div class="stat-icon" style="background:#f8eeee;">
+        <svg width="20" height="20" fill="none" stroke="#c4706a" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </div>
+      <div><div class="stat-value" id="s-inactive">0</div><div class="stat-label">Inactive</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="container">
+
+  <!-- LEFT COLUMN -->
+  <div style="display:flex;flex-direction:column;gap:20px;">
+
+    <!-- Enrollment / List tabs -->
+    <div class="card">
+      <div class="card-body">
+        <div class="tabs">
+          <button class="tab-btn active" onclick="switchTab('list')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:5px;"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            Student List
+          </button>
+          <button class="tab-btn" onclick="switchTab('enroll')">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="vertical-align:middle;margin-right:5px;"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Enroll Student
+          </button>
+        </div>
+
+        <!-- LIST PANEL -->
+        <div id="tab-list" class="tab-panel active">
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search name, email, ID…" oninput="renderTable()">
+            <select id="filter-course" onchange="renderTable()">
+              <option value="">All Courses</option>
+            </select>
+            <select id="filter-status" onchange="renderTable()">
+              <option value="">All Status</option>
+              <option value="Active">Active</option>
+              <option value="Pending">Pending</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+            <span id="student-count"></span>
+          </div>
+
+          <!-- Showcase carousel -->
+          <div class="showcase-wrap">
+            <div class="showcase-topbar">
+              <div class="showcase-label">
+                <span></span> Enrolled Students
+              </div>
+              <div class="showcase-counter">
+                <strong id="sc-cur">1</strong> / <span id="sc-tot">0</span>
+              </div>
+            </div>
+
+            <div class="sc-slot" id="sc-slot">
+              <div class="sc-card" id="sc-card-main" style="position:relative;">
+                <div style="text-align:center;width:100%;color:rgba(245,237,224,.4);font-size:.9rem;padding:20px 0;">No students found.</div>
+              </div>
+            </div>
+
+            <div class="showcase-footer">
+              <div class="sc-arrows">
+                <button class="sc-arr" onclick="scNav(-1)">&#8592;</button>
+                <button class="sc-arr" onclick="scNav(1)">&#8594;</button>
+              </div>
+              <div class="sc-auto-bar"><div class="sc-auto-fill" id="sc-fill"></div></div>
+              <div class="sc-dots" id="sc-dots"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ENROLL PANEL -->
+        <div id="tab-enroll" class="tab-panel">
+          <form id="enroll-form" onsubmit="submitEnroll(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>First Name *</label>
+                <input type="text" id="f-first" required placeholder="e.g. Juan" />
+              </div>
+              <div class="form-group">
+                <label>Last Name *</label>
+                <input type="text" id="f-last" required placeholder="e.g. dela Cruz" />
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" id="f-email" required placeholder="student@email.com" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="f-phone" placeholder="09xxxxxxxxx" />
+              </div>
+              <div class="form-group">
+                <label>Date of Birth</label>
+                <input type="date" id="f-dob" />
+              </div>
+              <div class="form-group">
+                <label>Gender</label>
+                <select id="f-gender">
+                  <option value="">Select…</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                  <option>Prefer not to say</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label>Home Address</label>
+                <input type="text" id="f-address" placeholder="Street, Barangay, City" />
+              </div>
+              <div class="form-group">
+                <label>Course / Section *</label>
+                <select id="f-course" required>
+                  <option value="">Select course…</option>
+                  <option>Web Development Fundamentals</option>
+                  <option>Python Programming</option>
+                  <option>Database Management</option>
+                  <option>Networking Basics</option>
+                  <option>Cybersecurity 101</option>
+                  <option>Java Programming</option>
+                  <option>Data Structures & Algorithms</option>
+                  <option>Mobile App Development</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Schedule</label>
+                <select id="f-schedule">
+                  <option value="">Select…</option>
+                  <option>MWF – Morning (8AM-10AM)</option>
+                  <option>MWF – Afternoon (1PM-3PM)</option>
+                  <option>TTh – Morning (8AM-11AM)</option>
+                  <option>TTh – Afternoon (1PM-4PM)</option>
+                  <option>Sat – Full Day (8AM-5PM)</option>
+                  <option>Online – Async</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Guardian / Emergency Contact</label>
+                <input type="text" id="f-guardian" placeholder="Name & relation" />
+              </div>
+              <div class="form-group">
+                <label>Guardian Phone</label>
+                <input type="tel" id="f-guardian-phone" placeholder="09xxxxxxxxx" />
+              </div>
+              <div class="form-group full">
+                <label>Notes / Remarks</label>
+                <textarea id="f-notes" placeholder="Any additional notes about this student…"></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Enroll Student</button>
+              <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN — FEED -->
+  <div>
+    <div class="card feed-card">
+      <div class="card-header">
+        <h2>
+          <svg width="16" height="16" fill="none" stroke="#a07850" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.08 6.08l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.5z"/></svg>
+          Feed &amp; Updates
+        </h2>
+        <span style="font-size:.75rem;color:var(--muted)" id="feed-count">0 entries</span>
+      </div>
+
+      <!-- Post form -->
+      <div class="feed-form">
+        <div class="feed-meta">
+          <select id="feed-type">
+            <option value="info">📢 Announcement</option>
+            <option value="success">✅ Achievement</option>
+            <option value="warning">⚠️ Reminder</option>
+            <option value="danger">🚨 Alert</option>
+          </select>
+          <input type="text" id="feed-title-input" placeholder="Title / headline" />
+        </div>
+        <textarea id="feed-body-input" placeholder="Write your update here…"></textarea>
+        <button class="btn btn-primary" onclick="postFeed()">Post Update</button>
+      </div>
+
+      <!-- FLASH OFFER ANNOUNCEMENT -->
+      <div class="flash-offer">
+        <div class="flash-header">
+          <span class="flash-badge">🔥 LIMITED TIME OFFER</span>
+          <span class="flash-timer" id="flash-timer">⏰ Ends Tonight</span>
+        </div>
+        <div class="flash-title">Special Enrollment Offer!</div>
+        <div class="flash-pricing">
+          <div class="flash-price-box highlight">
+            <div class="flash-seats">First 50 Students</div>
+            <div class="flash-amount">₹99<span>/only</span></div>
+            <div class="flash-note">Grab it before it's gone!</div>
+          </div>
+          <div class="flash-vs">VS</div>
+          <div class="flash-price-box regular">
+            <div class="flash-seats">After 50 Students</div>
+            <div class="flash-amount">₹7,000<span>/month</span></div>
+            <div class="flash-note">Regular price</div>
+          </div>
+        </div>
+        <div class="flash-course">
+          <div class="flash-course-label">📚 What You'll Learn in 1 Month:</div>
+          <div class="flash-tags">
+            <span>🤖 Claude Co-Work</span>
+            <span>🌿 Git & Version Control</span>
+          </div>
+        </div>
+        <div class="flash-cta">
+          <div class="flash-urgency">⚡ This offer is for <strong>TONIGHT ONLY</strong> — don't miss out!</div>
+          <button class="flash-enroll-btn" onclick="switchTab('enroll');window.scrollTo({top:0,behavior:'smooth'})">
+            Enroll Now — ₹99 Only!
+          </button>
+        </div>
+        <div class="flash-seats-bar">
+          <div class="flash-seats-label">
+            <span>Seats filled</span>
+            <span id="seats-filled-count">5 / 50 seats taken</span>
+          </div>
+          <div class="flash-bar-track"><div class="flash-bar-fill" id="seats-bar" style="width:10%"></div></div>
+        </div>
+      </div>
+
+      <!-- Feed list -->
+      <div class="feed-list" id="feed-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING ENROLL BUTTON -->
+<button class="fab" onclick="openFEnroll()">
+  <div class="fab-ping"></div>
+  <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+  Enroll Now
+</button>
+
+<!-- FLOATING ENROLLMENT MODAL -->
+<div class="fenroll-overlay" id="fenroll-overlay" onclick="fenrollOutside(event)">
+  <div class="fenroll-modal" id="fenroll-modal">
+
+    <!-- Header -->
+    <div class="fenroll-header">
+      <div class="fenroll-logo"><img src="data:image/jpeg;base64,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" alt="Riddhi"></div>
+      <div class="fenroll-header-text">
+        <h3>Student Enrollment Form</h3>
+        <p>Riddhi IT Classes &nbsp;·&nbsp; Fill in your details below</p>
+      </div>
+      <button class="fenroll-close" onclick="closeFEnroll()">×</button>
+    </div>
+
+    <!-- Steps -->
+    <div class="fenroll-steps">
+      <div class="fstep active" id="fstep-1">
+        <div class="fstep-num">1</div>Personal
+      </div>
+      <div class="fstep-line" id="fline-1"></div>
+      <div class="fstep" id="fstep-2">
+        <div class="fstep-num">2</div>Course
+      </div>
+      <div class="fstep-line" id="fline-2"></div>
+      <div class="fstep" id="fstep-3">
+        <div class="fstep-num">3</div>Guardian
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="fenroll-body">
+
+      <!-- Step 1: Personal -->
+      <div class="fenroll-section active" id="fsec-1">
+        <div class="fsection-title">👤 Personal Information</div>
+        <div class="fform-grid">
+          <div class="fform-group">
+            <label>First Name *</label>
+            <input type="text" id="ff-first" placeholder="e.g. Maria" required />
+          </div>
+          <div class="fform-group">
+            <label>Last Name *</label>
+            <input type="text" id="ff-last" placeholder="e.g. Santos" required />
+          </div>
+          <div class="fform-group">
+            <label>Email Address *</label>
+            <input type="email" id="ff-email" placeholder="student@email.com" required />
+          </div>
+          <div class="fform-group">
+            <label>Phone Number</label>
+            <input type="tel" id="ff-phone" placeholder="09xxxxxxxxx" />
+          </div>
+          <div class="fform-group">
+            <label>Date of Birth</label>
+            <input type="date" id="ff-dob" />
+          </div>
+          <div class="fform-group">
+            <label>Gender</label>
+            <select id="ff-gender">
+              <option value="">Select…</option>
+              <option>Male</option><option>Female</option>
+              <option>Other</option><option>Prefer not to say</option>
+            </select>
+          </div>
+          <div class="fform-group full">
+            <label>Home Address</label>
+            <input type="text" id="ff-address" placeholder="Street, Barangay, City" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Course -->
+      <div class="fenroll-section" id="fsec-2">
+        <div class="fsection-title">📚 Course & Schedule</div>
+        <div class="fform-grid">
+          <div class="fform-group full">
+            <label>Course / Section *</label>
+            <select id="ff-course" required>
+              <option value="">Select course…</option>
+              <option>Web Development Fundamentals</option>
+              <option>Python Programming</option>
+              <option>Database Management</option>
+              <option>Networking Basics</option>
+              <option>Cybersecurity 101</option>
+              <option>Java Programming</option>
+              <option>Data Structures &amp; Algorithms</option>
+              <option>Mobile App Development</option>
+              <option>Claude Co-Work &amp; Git</option>
+            </select>
+          </div>
+          <div class="fform-group full">
+            <label>Schedule</label>
+            <select id="ff-schedule">
+              <option value="">Select…</option>
+              <option>MWF – Morning (8AM-10AM)</option>
+              <option>MWF – Afternoon (1PM-3PM)</option>
+              <option>TTh – Morning (8AM-11AM)</option>
+              <option>TTh – Afternoon (1PM-4PM)</option>
+              <option>Sat – Full Day (8AM-5PM)</option>
+              <option>Online – Async</option>
+            </select>
+          </div>
+          <div class="fform-group full">
+            <label>Notes / Remarks</label>
+            <textarea id="ff-notes" placeholder="Any additional info about yourself…"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Guardian -->
+      <div class="fenroll-section" id="fsec-3">
+        <div class="fsection-title">🏠 Guardian & Emergency Contact</div>
+        <div class="fform-grid">
+          <div class="fform-group">
+            <label>Guardian Name &amp; Relation</label>
+            <input type="text" id="ff-guardian" placeholder="e.g. Ana Santos (Mother)" />
+          </div>
+          <div class="fform-group">
+            <label>Guardian Phone</label>
+            <input type="tel" id="ff-guardian-phone" placeholder="09xxxxxxxxx" />
+          </div>
+        </div>
+        <div style="margin-top:18px;padding:14px 16px;background:#f5ede0;border:1px solid rgba(201,169,110,.35);border-radius:10px;">
+          <div style="font-size:.8rem;font-weight:700;color:#a07850;margin-bottom:6px;">⚡ Tonight's Special Offer</div>
+          <div style="font-size:.82rem;color:#7a6555;line-height:1.5;">You are among the <strong style="color:#a07850;">first 50 students</strong> — your enrollment fee is only <strong style="color:#a07850;">₹99</strong> (regular ₹7,000/month). Offer valid <strong>tonight only!</strong></div>
+        </div>
+      </div>
+
+      <!-- Success -->
+      <div class="fenroll-section" id="fsec-success">
+        <div class="fenroll-success">
+          <div class="success-icon">🎉</div>
+          <h3>You're Enrolled!</h3>
+          <p>Welcome to <strong>Riddhi IT Classes</strong>. Your registration has been saved.</p>
+          <div class="sid" id="fenroll-sid"></div>
+        </div>
+      </div>
+
+    </div><!-- /body -->
+
+    <!-- Footer -->
+    <div class="fenroll-footer" id="fenroll-footer">
+      <span class="step-info" id="fstep-info">Step 1 of 3</span>
+      <div class="fenroll-nav">
+        <button class="fbtn-back" id="fbtn-back" onclick="fEnrollBack()" style="display:none">← Back</button>
+        <button class="fbtn-next" id="fbtn-next" onclick="fEnrollNext()">Next →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal-overlay" id="view-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Student Details</h3>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="profile-banner" id="modal-banner"></div>
+    <div class="modal-body">
+      <div class="detail-grid" id="modal-details"></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'itclass_students';
+const FEED_KEY    = 'itclass_feed';
+
+let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let feedItems = JSON.parse(localStorage.getItem(FEED_KEY) || '[]');
+let editingId = null;
+
+const COLORS = ['#1a73e8','#27ae60','#e74c3c','#f39c12','#8e44ad','#16a085','#2980b9','#c0392b'];
+
+function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); }
+function saveFeed() { localStorage.setItem(FEED_KEY, JSON.stringify(feedItems)); }
+
+function uid() { return 'S' + String(students.length + 1 + Date.now()).slice(-6); }
+function initials(f,l) { return ((f||'')[0]||'') + ((l||'')[0]||''); }
+function color(id) { return COLORS[id.charCodeAt(1) % COLORS.length]; }
+function fmt(d) { if (!d) return '—'; const x = new Date(d); return x.toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'numeric'}); }
+function today() { return new Date().toISOString().split('T')[0]; }
+
+// ── Clock ─────────────────────────────────────────────────────────────────
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    now.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'}) + '  ' +
+    now.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ── Tabs ──────────────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', ['list','enroll'][i] === name));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ── Stats ─────────────────────────────────────────────────────────────────
+function updateStats() {
+  document.getElementById('s-total').textContent   = students.length;
+  document.getElementById('s-active').textContent  = students.filter(s=>s.status==='Active').length;
+  document.getElementById('s-pending').textContent = students.filter(s=>s.status==='Pending').length;
+  document.getElementById('s-inactive').textContent= students.filter(s=>s.status==='Inactive').length;
+}
+
+// ── Course filter dropdown ─────────────────────────────────────────────────
+function refreshCourseFilter() {
+  const sel = document.getElementById('filter-course');
+  const cur = sel.value;
+  const courses = [...new Set(students.map(s=>s.course).filter(Boolean))].sort();
+  sel.innerHTML = '<option value="">All Courses</option>' +
+    courses.map(c=>`<option${c===cur?' selected':''}>${c}</option>`).join('');
+}
+
+// ── Student Showcase Carousel ─────────────────────────────────────────────
+let scList = [];
+let scIndex = 0;
+let scTimer = null;
+let scFillTimer = null;
+const SC_INTERVAL = 4000;
+
+function renderTable() {
+  const q      = document.getElementById('search-input').value.toLowerCase();
+  const course = document.getElementById('filter-course').value;
+  const status = document.getElementById('filter-status').value;
+  scList = students.filter(s => {
+    const text = `${s.firstName} ${s.lastName} ${s.email} ${s.studentId}`.toLowerCase();
+    return (!q || text.includes(q)) &&
+           (!course || s.course === course) &&
+           (!status || s.status === status);
+  });
+  document.getElementById('student-count').textContent =
+    `${scList.length} student${scList.length !== 1 ? 's' : ''}`;
+  scIndex = 0;
+  scRender();
+  scStartAuto();
+}
+
+function scCardHTML(s) {
+  const stClass = s.status==='Active'?'badge-active':s.status==='Pending'?'badge-pending':'badge-inactive';
+  return `
+    <div class="sc-avatar" style="background:${color(s.studentId)}">${initials(s.firstName,s.lastName).toUpperCase()}</div>
+    <div class="sc-info">
+      <div class="sc-name">${s.firstName} ${s.lastName}</div>
+      <div class="sc-id">${s.studentId}</div>
+      <div class="sc-fields">
+        <div class="sc-field">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
+          ${s.email || '—'}
+        </div>
+        <div class="sc-field">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.63 19a19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          ${s.phone || '—'}
+        </div>
+        <div class="sc-field">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Enrolled ${fmt(s.enrolledOn)}
+        </div>
+        ${s.schedule ? `<div class="sc-field">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          ${s.schedule}
+        </div>` : ''}
+      </div>
+    </div>
+    <div class="sc-right">
+      <span class="badge ${stClass}" style="font-size:.72rem;">${s.status}</span>
+      <span class="badge badge-course" style="font-size:.68rem;max-width:120px;text-align:right;white-space:normal;line-height:1.3;">${s.course||'—'}</span>
+      <div class="sc-actions">
+        <button class="btn-icon btn-view" title="View" onclick="viewStudent('${s.studentId}')">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button class="btn-icon btn-edit" title="Edit" onclick="editStudent('${s.studentId}')">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </button>
+        <button class="btn-icon btn-del" title="Remove" onclick="deleteStudent('${s.studentId}')">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+        </button>
+      </div>
+    </div>`;
+}
+
+function scRender() {
+  const slot  = document.getElementById('sc-slot');
+  const curEl = document.getElementById('sc-card-main');
+  const dots  = document.getElementById('sc-dots');
+
+  document.getElementById('sc-cur').textContent = scList.length ? scIndex + 1 : 0;
+  document.getElementById('sc-tot').textContent = scList.length;
+
+  // dots
+  if (dots) {
+    dots.innerHTML = scList.map((_, i) =>
+      `<div class="sc-dot ${i===scIndex?'active':''}" onclick="scGoto(${i})"></div>`
+    ).join('');
+  }
+
+  if (!scList.length) {
+    if (curEl) curEl.innerHTML = `<div style="text-align:center;width:100%;color:rgba(245,237,224,.4);font-size:.9rem;padding:20px 0;">No students found.</div>`;
+    return;
+  }
+
+  const s = scList[scIndex];
+
+  // exit animation on old card
+  if (curEl) {
+    curEl.classList.add('exit');
+    setTimeout(() => {
+      const newCard = document.createElement('div');
+      newCard.className = 'sc-card';
+      newCard.id = 'sc-card-main';
+      newCard.innerHTML = scCardHTML(s);
+      slot.innerHTML = '';
+      slot.appendChild(newCard);
+    }, 320);
+  }
+}
+
+function scNav(dir) {
+  if (!scList.length) return;
+  scIndex = (scIndex + dir + scList.length) % scList.length;
+  scRender();
+  scStartAuto();
+}
+
+function scGoto(i) {
+  scIndex = i;
+  scRender();
+  scStartAuto();
+}
+
+function scStartAuto() {
+  clearInterval(scTimer);
+  clearInterval(scFillTimer);
+  const fill = document.getElementById('sc-fill');
+  if (fill) { fill.style.transition = 'none'; fill.style.width = '0%'; }
+  setTimeout(() => {
+    if (fill) { fill.style.transition = `width ${SC_INTERVAL}ms linear`; fill.style.width = '100%'; }
+  }, 30);
+  scTimer = setInterval(() => {
+    if (scList.length > 1) {
+      scIndex = (scIndex + 1) % scList.length;
+      scRender();
+      // reset bar
+      if (fill) { fill.style.transition='none'; fill.style.width='0%'; }
+      setTimeout(() => {
+        if (fill) { fill.style.transition=`width ${SC_INTERVAL}ms linear`; fill.style.width='100%'; }
+      }, 30);
+    }
+  }, SC_INTERVAL);
+}
+
+// ── Enroll ────────────────────────────────────────────────────────────────
+function submitEnroll(e) {
+  e.preventDefault();
+  const student = {
+    studentId   : editingId || uid(),
+    firstName   : document.getElementById('f-first').value.trim(),
+    lastName    : document.getElementById('f-last').value.trim(),
+    email       : document.getElementById('f-email').value.trim(),
+    phone       : document.getElementById('f-phone').value.trim(),
+    dob         : document.getElementById('f-dob').value,
+    gender      : document.getElementById('f-gender').value,
+    address     : document.getElementById('f-address').value.trim(),
+    course      : document.getElementById('f-course').value,
+    schedule    : document.getElementById('f-schedule').value,
+    guardian    : document.getElementById('f-guardian').value.trim(),
+    guardianPhone: document.getElementById('f-guardian-phone').value.trim(),
+    notes       : document.getElementById('f-notes').value.trim(),
+    status      : 'Active',
+    enrolledOn  : today(),
+  };
+
+  if (editingId) {
+    const i = students.findIndex(s=>s.studentId===editingId);
+    student.status = students[i].status;
+    student.enrolledOn = students[i].enrolledOn;
+    students[i] = student;
+    editingId = null;
+    toast('Student record updated.', 'success');
+    addFeed('success', 'Record Updated', `${student.firstName} ${student.lastName}'s details were updated.`);
+  } else {
+    students.push(student);
+    toast(`${student.firstName} ${student.lastName} enrolled!`, 'success');
+    addFeed('success', 'New Enrollment', `${student.firstName} ${student.lastName} enrolled in ${student.course}.`);
+  }
+
+  save();
+  refreshCourseFilter();
+  updateStats();
+  updateSeatsBar();
+  resetForm();
+  switchTab('list');
+  renderTable();
+}
+
+function resetForm() {
+  document.getElementById('enroll-form').reset();
+  editingId = null;
+  document.querySelector('#tab-enroll .btn-primary').textContent = 'Enroll Student';
+}
+
+// ── View ──────────────────────────────────────────────────────────────────
+function viewStudent(id) {
+  const s = students.find(x=>x.studentId===id);
+  if (!s) return;
+  document.getElementById('modal-banner').innerHTML = `
+    <div class="avatar" style="background:${color(s.studentId)};width:56px;height:56px;font-size:1.2rem;">${initials(s.firstName,s.lastName).toUpperCase()}</div>
+    <div><h4>${s.firstName} ${s.lastName}</h4><p>${s.course||'No course assigned'} · ${s.studentId}</p></div>`;
+  document.getElementById('modal-details').innerHTML = `
+    <div class="detail-item"><label>Email</label><span>${s.email||'—'}</span></div>
+    <div class="detail-item"><label>Phone</label><span>${s.phone||'—'}</span></div>
+    <div class="detail-item"><label>Date of Birth</label><span>${fmt(s.dob)}</span></div>
+    <div class="detail-item"><label>Gender</label><span>${s.gender||'—'}</span></div>
+    <div class="detail-item full"><label>Address</label><span>${s.address||'—'}</span></div>
+    <div class="detail-item"><label>Schedule</label><span>${s.schedule||'—'}</span></div>
+    <div class="detail-item"><label>Status</label><span class="badge ${s.status==='Active'?'badge-active':s.status==='Pending'?'badge-pending':'badge-inactive'}">${s.status}</span></div>
+    <div class="detail-item"><label>Enrolled On</label><span>${fmt(s.enrolledOn)}</span></div>
+    <div class="detail-item"><label>Guardian</label><span>${s.guardian||'—'}</span></div>
+    <div class="detail-item"><label>Guardian Phone</label><span>${s.guardianPhone||'—'}</span></div>
+    <div class="detail-item full"><label>Notes</label><span>${s.notes||'—'}</span></div>`;
+  document.getElementById('view-modal').classList.add('open');
+}
+
+function closeModal() { document.getElementById('view-modal').classList.remove('open'); }
+document.getElementById('view-modal').addEventListener('click', e => { if (e.target.id==='view-modal') closeModal(); });
+
+// ── Edit ──────────────────────────────────────────────────────────────────
+function editStudent(id) {
+  const s = students.find(x=>x.studentId===id);
+  if (!s) return;
+  editingId = id;
+  document.getElementById('f-first').value   = s.firstName;
+  document.getElementById('f-last').value    = s.lastName;
+  document.getElementById('f-email').value   = s.email;
+  document.getElementById('f-phone').value   = s.phone;
+  document.getElementById('f-dob').value     = s.dob;
+  document.getElementById('f-gender').value  = s.gender;
+  document.getElementById('f-address').value = s.address;
+  document.getElementById('f-course').value  = s.course;
+  document.getElementById('f-schedule').value= s.schedule;
+  document.getElementById('f-guardian').value= s.guardian;
+  document.getElementById('f-guardian-phone').value = s.guardianPhone;
+  document.getElementById('f-notes').value   = s.notes;
+  document.querySelector('#tab-enroll .btn-primary').textContent = 'Save Changes';
+  switchTab('enroll');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── Delete ────────────────────────────────────────────────────────────────
+function deleteStudent(id) {
+  const s = students.find(x=>x.studentId===id);
+  if (!s) return;
+  if (!confirm(`Remove ${s.firstName} ${s.lastName} from the list?`)) return;
+  students = students.filter(x=>x.studentId!==id);
+  save();
+  refreshCourseFilter();
+  updateStats();
+  updateSeatsBar();
+  renderTable();
+  addFeed('danger', 'Student Removed', `${s.firstName} ${s.lastName} was removed from the records.`);
+  toast('Student removed.', 'error');
+}
+
+// ── Feed ──────────────────────────────────────────────────────────────────
+function addFeed(type, title, body) {
+  feedItems.unshift({ id: Date.now(), type, title, body, time: new Date().toISOString() });
+  saveFeed();
+  renderFeed();
+}
+
+function postFeed() {
+  const type  = document.getElementById('feed-type').value;
+  const title = document.getElementById('feed-title-input').value.trim();
+  const body  = document.getElementById('feed-body-input').value.trim();
+  if (!title && !body) { toast('Please enter a title or message.', 'error'); return; }
+  addFeed(type, title || '(no title)', body);
+  document.getElementById('feed-title-input').value = '';
+  document.getElementById('feed-body-input').value  = '';
+  toast('Update posted!', 'success');
+}
+
+function deleteFeed(id) {
+  feedItems = feedItems.filter(f=>f.id!==id);
+  saveFeed();
+  renderFeed();
+}
+
+function renderFeed() {
+  const list = document.getElementById('feed-list');
+  document.getElementById('feed-count').textContent = feedItems.length + ' entr' + (feedItems.length===1?'y':'ies');
+  if (!feedItems.length) {
+    list.innerHTML = '<div class="empty-state" style="padding:32px 16px;"><p>No updates yet. Post one above!</p></div>';
+    return;
+  }
+  const meta = {
+    info:    { label:'Announcement', icon:'📢', emoji:'📢' },
+    success: { label:'Achievement',  icon:'🏆', emoji:'🏆' },
+    warning: { label:'Reminder',     icon:'⏰', emoji:'⏰' },
+    danger:  { label:'Alert',        icon:'🚨', emoji:'🚨' },
+  };
+
+  list.innerHTML = feedItems.map(f => {
+    const m = meta[f.type] || { label: f.type, icon:'📌', emoji:'📌' };
+    const d = new Date(f.time);
+    const timeStr = d.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'}) + ' · ' +
+      d.toLocaleTimeString('en-PH',{hour:'2-digit',minute:'2-digit'});
+    return `<div class="feed-item feed-item-${f.type}" data-icon="${m.emoji}">
+      <div class="feed-icon-wrap feed-icon-${f.type}">${m.icon}</div>
+      <div class="feed-content">
+        <span class="feed-tag feed-tag-${f.type}">${m.label}</span>
+        <div class="feed-title">${escHtml(f.title)}</div>
+        ${f.body ? `<div class="feed-body">${escHtml(f.body)}</div>` : ''}
+        <div class="feed-time">🕐 ${timeStr}</div>
+      </div>
+      <button class="feed-del" title="Delete" onclick="deleteFeed(${f.id})">×</button>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ── Toast ─────────────────────────────────────────────────────────────────
+let toastTimer;
+function toast(msg, type='') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = '', 2800);
+}
+
+// ── Seed demo data ────────────────────────────────────────────────────────
+function seedDemo() {
+  if (students.length) return;
+  const demo = [
+    {studentId:'S100001',firstName:'Maria',lastName:'Santos',email:'maria.santos@email.com',phone:'09171234567',dob:'2005-03-12',gender:'Female',address:'123 Rizal St, Quezon City',course:'Web Development Fundamentals',schedule:'MWF – Morning (8AM-10AM)',guardian:'Ana Santos',guardianPhone:'09179999888',notes:'',status:'Active',enrolledOn:'2025-06-01'},
+    {studentId:'S100002',firstName:'Jose',lastName:'Reyes',email:'jose.reyes@email.com',phone:'09281234568',dob:'2004-07-25',gender:'Male',address:'456 Mabini Ave, Manila',course:'Python Programming',schedule:'TTh – Afternoon (1PM-4PM)',guardian:'Pedro Reyes',guardianPhone:'09289999777',notes:'Excellent in math',status:'Active',enrolledOn:'2025-06-02'},
+    {studentId:'S100003',firstName:'Anna',lastName:'Cruz',email:'anna.cruz@email.com',phone:'09391234569',dob:'2006-11-08',gender:'Female',address:'789 Bonifacio Rd, Pasig',course:'Database Management',schedule:'Sat – Full Day (8AM-5PM)',guardian:'Lita Cruz',guardianPhone:'09399999666',notes:'',status:'Pending',enrolledOn:'2025-06-05'},
+    {studentId:'S100004',firstName:'Carlos',lastName:'Tan',email:'carlos.tan@email.com',phone:'09501234570',dob:'2003-01-30',gender:'Male',address:'321 Luna Blvd, Makati',course:'Cybersecurity 101',schedule:'MWF – Afternoon (1PM-3PM)',guardian:'Ben Tan',guardianPhone:'09509998555',notes:'Already has basic Linux skills',status:'Active',enrolledOn:'2025-06-06'},
+  ];
+  students = demo;
+  save();
+  feedItems = [
+    {id:1,type:'info',title:'Welcome to IT Classes!',body:'Classes officially start June 9, 2025. Please bring your own laptop.',time:'2025-06-01T08:00:00'},
+    {id:2,type:'warning',title:'Enrollment Deadline',body:'Last day to enroll without late fee is June 8.',time:'2025-06-02T10:30:00'},
+  ];
+  saveFeed();
+}
+
+// ── Floating Enrollment Form ──────────────────────────────────────────────
+let fStep = 1;
+
+function openFEnroll() {
+  fStep = 1;
+  document.getElementById('fenroll-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  fUpdateSteps();
+  // reset form
+  ['ff-first','ff-last','ff-email','ff-phone','ff-dob','ff-address','ff-guardian','ff-guardian-phone','ff-notes'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+  ['ff-gender','ff-course','ff-schedule'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+}
+
+function closeFEnroll() {
+  document.getElementById('fenroll-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  // reset back to step 1 after close
+  setTimeout(() => { fStep = 1; fUpdateSteps(); }, 300);
+}
+
+function fenrollOutside(e) {
+  if (e.target.id === 'fenroll-overlay') closeFEnroll();
+}
+
+function fUpdateSteps() {
+  // sections
+  [1,2,3,'success'].forEach(s => {
+    const el = document.getElementById('fsec-' + s);
+    if (el) el.classList.toggle('active', s === fStep || (s === 'success' && fStep === 4));
+  });
+  // step indicators
+  [1,2,3].forEach(n => {
+    const el = document.getElementById('fstep-' + n);
+    if (!el) return;
+    el.classList.remove('active','done');
+    if (n === fStep) el.classList.add('active');
+    else if (n < fStep) el.classList.add('done');
+  });
+  [1,2].forEach(n => {
+    const el = document.getElementById('fline-' + n);
+    if (el) el.classList.toggle('done', n < fStep);
+  });
+  // footer
+  const info  = document.getElementById('fstep-info');
+  const back  = document.getElementById('fbtn-back');
+  const next  = document.getElementById('fbtn-next');
+  const footer= document.getElementById('fenroll-footer');
+  if (fStep === 4) {
+    footer.style.display = 'none';
+  } else {
+    footer.style.display = '';
+    if (info) info.textContent = `Step ${fStep} of 3`;
+    if (back) back.style.display = fStep > 1 ? '' : 'none';
+    if (next) next.textContent = fStep === 3 ? '✓ Submit Enrollment' : 'Next →';
+  }
+}
+
+function fEnrollBack() {
+  if (fStep > 1) { fStep--; fUpdateSteps(); }
+}
+
+function fEnrollNext() {
+  // Validate current step
+  if (fStep === 1) {
+    const first = document.getElementById('ff-first').value.trim();
+    const last  = document.getElementById('ff-last').value.trim();
+    const email = document.getElementById('ff-email').value.trim();
+    if (!first || !last || !email) { toast('Please fill in First Name, Last Name and Email.', 'error'); return; }
+  }
+  if (fStep === 2) {
+    const course = document.getElementById('ff-course').value;
+    if (!course) { toast('Please select a course.', 'error'); return; }
+  }
+  if (fStep === 3) {
+    // Submit
+    const student = {
+      studentId    : uid(),
+      firstName    : document.getElementById('ff-first').value.trim(),
+      lastName     : document.getElementById('ff-last').value.trim(),
+      email        : document.getElementById('ff-email').value.trim(),
+      phone        : document.getElementById('ff-phone').value.trim(),
+      dob          : document.getElementById('ff-dob').value,
+      gender       : document.getElementById('ff-gender').value,
+      address      : document.getElementById('ff-address').value.trim(),
+      course       : document.getElementById('ff-course').value,
+      schedule     : document.getElementById('ff-schedule').value,
+      guardian     : document.getElementById('ff-guardian').value.trim(),
+      guardianPhone: document.getElementById('ff-guardian-phone').value.trim(),
+      notes        : document.getElementById('ff-notes').value.trim(),
+      status       : 'Active',
+      enrolledOn   : today(),
+    };
+    students.push(student);
+    save();
+    refreshCourseFilter();
+    updateStats();
+    updateSeatsBar();
+    renderTable();
+    addFeed('success', 'New Enrollment', `${student.firstName} ${student.lastName} enrolled in ${student.course}.`);
+    document.getElementById('fenroll-sid').textContent = 'Student ID: ' + student.studentId;
+    fStep = 4;
+    fUpdateSteps();
+    return;
+  }
+  fStep++;
+  fUpdateSteps();
+}
+
+// ── Seats bar (linked to real enrollment count) ────────────────────────────
+function updateSeatsBar() {
+  const total = students.length;
+  const pct   = Math.min((total / 50) * 100, 100);
+  const bar   = document.getElementById('seats-bar');
+  const lbl   = document.getElementById('seats-filled-count');
+  if (bar) bar.style.width = pct + '%';
+  if (lbl) lbl.textContent = total + ' / 50 seats taken';
+}
+
+// ── Tonight countdown ─────────────────────────────────────────────────────
+function updateCountdown() {
+  const el = document.getElementById('flash-timer');
+  if (!el) return;
+  const now     = new Date();
+  const tonight = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59);
+  const diff    = tonight - now;
+  if (diff <= 0) { el.textContent = '⏰ Offer Expired'; el.style.color = '#c4706a'; return; }
+  const h  = String(Math.floor(diff / 3600000)).padStart(2,'0');
+  const m  = String(Math.floor((diff % 3600000) / 60000)).padStart(2,'0');
+  const s  = String(Math.floor((diff % 60000) / 1000)).padStart(2,'0');
+  el.textContent = `⏰ Ends in ${h}:${m}:${s}`;
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ── Init ──────────────────────────────────────────────────────────────────
+seedDemo();
+refreshCourseFilter();
+updateStats();
+updateSeatsBar();
+renderTable();
+renderFeed();
+</script>
+</body>
+</html>

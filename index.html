@@ -1478,6 +1478,15 @@
 // ── Data ──────────────────────────────────────────────────────────────────
 const STORAGE_KEY = 'itclass_students';
 const FEED_KEY    = 'itclass_feed';
+const SHEET_URL   = 'https://script.google.com/macros/s/AKfycbxFPAhLCVHLYp2OfEmEwtEMf_IgNGyvU36KvC8Ca08Rl2gfLzL_tn5nOnZKoBtX2Dt7/exec';
+
+// ── Save to Google Sheet ───────────────────────────────────────────────────
+function saveToSheet(student) {
+  const params = Object.keys(student).map(k =>
+    encodeURIComponent(k) + '=' + encodeURIComponent(student[k] || '')
+  ).join('&');
+  new Image().src = SHEET_URL + '?' + params;
+}
 
 let students = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 let feedItems = JSON.parse(localStorage.getItem(FEED_KEY) || '[]');
@@ -1695,6 +1704,7 @@ function submitEnroll(e) {
     addFeed('success', 'Record Updated', `${student.firstName} ${student.lastName}'s details were updated.`);
   } else {
     students.push(student);
+    saveToSheet(student);
     toast(`${student.firstName} ${student.lastName} enrolled!`, 'success');
     addFeed('success', 'New Enrollment', `${student.firstName} ${student.lastName} enrolled in ${student.course}.`);
   }
@@ -1961,6 +1971,7 @@ function fEnrollNext() {
       enrolledOn   : today(),
     };
     students.push(student);
+    saveToSheet(student);
     save();
     refreshCourseFilter();
     updateStats();
